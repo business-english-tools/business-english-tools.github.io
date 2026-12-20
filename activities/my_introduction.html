@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>My Job and My Company</title>
+<style>
+:root{--ink:#14232b;--mute:#54656e;--line:#c9d3d7;--bg:#f3f6f6;--card:#fff;--ac:#0b5d63;--soft:#e2efef;--gold:#8a5a00}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,.bar{max-width:640px;margin:auto}main{padding:20px 16px 64px}
+header{background:var(--ink);color:#fff}header .bar{padding:16px 16px 12px}
+h1{font-size:22px;line-height:1.2;margin:0}h2{font-size:24px;line-height:1.2;margin:0 0 6px}h3{font-size:18px;margin:26px 0 8px}p{margin:0 0 14px}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:2}nav .bar{display:grid;grid-template-columns:repeat(4,1fr)}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
+nav button{border:0;background:none;padding:12px 4px;min-height:52px;font-weight:600;color:var(--mute);border-bottom:4px solid transparent}nav button[aria-current=step]{color:var(--ac);border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 14px}
+.speech{font-size:20px;line-height:1.6}.speech p{margin:0 0 6px}.v{font-weight:700;color:var(--ac)}.none{color:var(--gold);font-weight:700}
+.btn{display:block;width:100%;min-height:52px;border-radius:10px;border:2px solid var(--ac);background:var(--ac);color:#fff;font-weight:700;padding:10px 14px;margin:0 0 12px}.btn.o{background:#fff;color:var(--ac)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:0 0 14px}.seg button{min-height:50px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:600;padding:6px 4px;line-height:1.2}.seg button[aria-pressed=true]{border-color:var(--ac);background:var(--soft);color:var(--ac)}
+label{display:block;font-weight:600;margin:0 0 4px}.f{margin:0 0 18px}.f .seg{margin:0 0 8px}
+input{width:100%;font:inherit;font-size:19px;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.ex{color:var(--mute);font-size:16px;margin:4px 0 0}ol{margin:0;padding-left:24px}li{margin-bottom:8px}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.keys div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 8px;text-align:center;font-weight:700;font-size:19px}
+.clock{font-size:52px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;line-height:1.2;margin:4px 0 10px}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 14px}.nums button{min-height:52px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:20px}.nums button[aria-pressed=true]{border-color:var(--ac);background:var(--ac);color:#fff}
+dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px}dt{color:var(--mute)}dd{margin:0;font-weight:700}
+.big{font-size:26px;font-weight:700;line-height:1.2}
+</style></head><body>
+<header><div class="bar"><h1>My Job and My Company</h1></div></header>
+<nav aria-label="Steps"><div class="bar"><button data-s="1">Listen</button><button data-s="2">Write</button><button data-s="3">Speak</button><button data-s="4">Meet</button></div></nav>
+<main>
+<section id="s1"><h2>Listen</h2><p>Tom is from Singapore. He visits your company. This is his introduction.</p>
+<button class="btn" id="play">Listen to Tom</button>
+<button class="btn o" id="showTom" aria-expanded="false">Show the words</button>
+<div class="card speech" id="tom" hidden></div>
+<button class="btn" data-go="2">Next: Write</button></section>
+
+<section id="s2" hidden><h2>Write</h2><p>Use your real information. Write short answers.</p>
+<div class="f"><label for="name">My name is …</label><input id="name" autocomplete="off" maxlength="40"></div>
+<div class="f"><label for="job">I'm the / a … at Hoa Sen Home.</label><div class="seg" id="art"><button data-v="the">the<br>(one person)</button><button data-v="a">a / an<br>(two or more people)</button></div><input id="job" autocomplete="off" maxlength="50"><p class="ex">Examples: I'm the General Director. I'm a Board Member.</p></div>
+<div class="f"><label for="city">We're based in …</label><input id="city" autocomplete="off" maxlength="40"></div>
+<div class="f"><label for="year">We started in …</label><input id="year" inputmode="numeric" autocomplete="off" maxlength="4"><p class="ex">Say it: 2001 two thousand and one. 2010 twenty ten. 2021 twenty twenty-one.</p></div>
+<div class="f"><label for="emp">We have around … employees.</label><input id="emp" inputmode="numeric" autocomplete="off" maxlength="7"></div>
+<div class="f"><label for="stores">We have more than … stores.</label><input id="stores" inputmode="numeric" autocomplete="off" maxlength="7"></div>
+<p class="ex" style="margin-bottom:14px">Your answers stay on this phone.</p>
+<button class="btn" data-go="3">Next: Speak</button><button class="btn o" id="clear">Delete my answers</button></section>
+
+<section id="s3" hidden><h2>Speak</h2><p id="lvText"></p>
+<div class="seg" id="lv"><button data-v="1">1<br>All words</button><button data-v="2">2<br>Some words</button><button data-v="3">3<br>Key words</button><button data-v="4">4<br>No notes</button></div>
+<div id="stage" aria-live="polite"></div>
+<div class="card"><div class="clock" id="clock">0:00</div><button class="btn" id="tick" style="margin:0">Start the clock</button></div>
+<button class="btn o" data-go="4">Next: Meet a visitor</button></section>
+
+<section id="s4" hidden><h2>Meet a visitor</h2><p>A visitor comes to your head office. Work in pairs. Then change roles.</p>
+<div class="seg" id="role"><button data-v="h">I'm the host</button><button data-v="v">I'm the visitor</button></div>
+<div id="host" hidden><div class="card"><ol><li>Say: “Welcome to Hoa Sen Home.”</li><li>Say your introduction.</li><li>Ask the visitor the questions.</li><li>Write the answers.</li></ol></div>
+<div class="seg" id="vn"><button data-v="0">Visitor 1</button><button data-v="1">Visitor 2</button></div><div id="qs"></div><button class="btn o" id="clearQ">Delete these notes</button></div>
+<div id="visitor" hidden><div class="card"><ol><li>Choose your number. Your teacher tells you.</li><li>Don't show your phone.</li><li>Listen to the host.</li><li>Ask about one number: “Sorry? Could you say that again, please?”</li><li>Say: “Nice to meet you.”</li><li>Answer the questions.</li></ol></div>
+<h3>Your number</h3><div class="nums" id="nums"></div><div class="card" id="vc" hidden></div></div></section>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},all=function(q){return [].slice.call(document.querySelectorAll(q))};
+var KEY="lesson1-my-introduction",F=["name","job","city","year","emp","stores"],D={art:"",notes:[{},{}]};
+try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.notes)D=o}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function press(id,v){all("#"+id+" button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===String(v))})}
+function seg(id,fn){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(b){press(id,b.dataset.v);fn(b.dataset.v)}})}
+
+/* steps */
+function go(n){n=+n;for(var i=1;i<5;i++)$("s"+i).hidden=i!==n;all("nav button").forEach(function(b){if(+b.dataset.s===n)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});hush();stop();if(n===3)draw();window.scrollTo(0,0)}
+all("[data-s]").forEach(function(b){b.onclick=function(){go(b.dataset.s)}});all("[data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+
+/* listen */
+var T=["Hello. My name is *Tom Lee*.","I'm the *Sales Manager* at *Lee Office*.","We sell *office equipment*.","We're based in *Singapore*.","We started in *2010*.","We have around *300* employees.","We have more than *10* stores.","Nice to meet you."];
+$("tom").innerHTML=T.map(function(t){return"<p>"+t.replace(/\*(.+?)\*/g,'<span class="v">$1</span>')+"</p>"}).join("");
+var S=window.speechSynthesis,run=0;
+function hush(){run++;if(S)S.cancel();$("play").textContent="Listen to Tom"}
+if(!S||!window.SpeechSynthesisUtterance){$("play").hidden=true;$("tom").hidden=false;$("showTom").hidden=true}
+$("play").onclick=function(){
+ if($("play").textContent==="Stop"){hush();return}
+ hush();var me=run;$("play").textContent="Stop";
+ var v=S.getVoices().filter(function(x){return/^en/i.test(x.lang)}),voice=v.filter(function(x){return/en[-_](GB|US|AU)/i.test(x.lang)})[0]||v[0];
+ T.forEach(function(t,i){var u=new SpeechSynthesisUtterance(t.replace(/\*/g,"").replace("2010","twenty ten"));u.lang="en-GB";if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.8;
+  if(i===T.length-1)u.onend=function(){if(me===run)$("play").textContent="Listen again"};
+  u.onerror=function(){if(me===run)$("play").textContent="Listen again"};S.speak(u)})};
+$("showTom").onclick=function(){var h=$("tom").hidden=!$("tom").hidden;this.textContent=h?"Show the words":"Hide the words";this.setAttribute("aria-expanded",!h)};
+
+/* write */
+function fill(){F.forEach(function(f){$(f).value=D[f]||""});press("art",D.art)}
+F.forEach(function(f){$(f).addEventListener("input",function(){D[f]=this.value.trim();save()})});
+seg("art",function(v){D.art=v;save()});
+$("clear").onclick=function(){if(confirm("Delete your answers?")){F.forEach(function(f){delete D[f]});D.art="";save();fill()}};
+
+/* speak */
+var lv=1,LT={1:"Read one sentence. Look at your partner. Say it.",2:"Say the missing words.",3:"Use only the key words. Say full sentences.",4:"Use no notes. Look at your partner."};
+function draw(){
+ press("lv",lv);$("lvText").textContent=LT[lv]+" Change partners each time.";
+ var gap='<span class="none">______</span>';
+ function w(x){return lv===2||!x?gap:'<span class="v">'+esc(x)+"</span>"}
+ var job=(D.job||"").replace(/^(the|an|a)\s+/i,""),art=D.art==="a"?(/^[aeio]/i.test(job)?"an":"a"):D.art;
+ var L=["Hello. My name is "+w(D.name)+".","I'm "+(art||"the / a")+" "+w(job)+" at Hoa Sen Home.","We sell "+w("building materials")+" and "+w("furniture")+".","We're based in "+w(D.city)+".","We started in "+w(D.year)+".","We have around "+w(D.emp)+" employees.","We have more than "+w(D.stores)+" stores.","Nice to meet you."];
+ var h="";
+ if(lv<3)h='<div class="card speech"><p>'+L.join("</p><p>")+"</p></div>";
+ else if(lv===3)h='<div class="keys">'+["name","job","Hoa Sen Home","sell","based in","started in","around …","more than …"].map(function(k){return"<div>"+k+"</div>"}).join("")+"</div>";
+ $("stage").innerHTML=h}
+seg("lv",function(v){lv=+v;stop();$("clock").textContent="0:00";draw()});
+var timer=null,t0;
+function stop(){if(timer){clearInterval(timer);timer=null}$("tick").textContent="Start the clock"}
+$("tick").onclick=function(){if(timer){stop();return}t0=Date.now();$("clock").textContent="0:00";$("tick").textContent="Stop the clock";timer=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);$("clock").textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2)},200)};
+
+/* meet */
+var Q=["What's your name?","What's your job?","What does your company do?","Where is your head office?","When did your company start?","How many employees do you have?"],cur=0;
+$("qs").innerHTML=Q.map(function(q,i){return'<div class="f"><label for="q'+i+'">'+q+'</label><input id="q'+i+'" autocomplete="off" maxlength="60"></div>'}).join("");
+function notes(){press("vn",cur);Q.forEach(function(q,i){$("q"+i).value=D.notes[cur][i]||""})}
+Q.forEach(function(q,i){$("q"+i).addEventListener("input",function(){D.notes[cur][i]=this.value;save()})});
+seg("vn",function(v){cur=+v;notes()});
+$("clearQ").onclick=function(){if(confirm("Delete these notes?")){D.notes[cur]={};save();notes()}};
+seg("role",function(v){$("host").hidden=v!=="h";$("visitor").hidden=v!=="v"});
+var V=[["David Kim", "Export Manager", "Kim Trading", "Seoul, South Korea", "export building materials", 2009, 250], ["Jack Harris", "Sales Manager", "Harris Office", "Sydney, Australia", "sell office equipment", 2016, 60], ["Oliver Smith", "General Director", "Smith Web", "London, the UK", "develop websites", 2019, 50], ["Michael Brown", "IT Manager", "Brown Systems", "Chicago, the US", "provide IT services", 2004, 900], ["Li Wei", "Export Manager", "Wei Furniture", "Shanghai, China", "export furniture", 2012, 700], ["Amir Hassan", "Sales Manager", "Hassan Building", "Kuala Lumpur, Malaysia", "sell building materials", 2008, 130], ["Ryan Tan", "General Director", "Tan Systems", "Singapore", "provide IT services", 2021, 30], ["Daniel Park", "Sales Manager", "Park Office", "Busan, South Korea", "export office equipment", 2015, 170], ["Chen Ming", "General Director", "Ming Trading", "Guangzhou, China", "export building materials", 2001, 500], ["Ben Wilson", "Sales Manager", "Wilson Furniture", "Brisbane, Australia", "sell furniture", 2018, 80]];
+$("nums").innerHTML=V.map(function(x,i){return'<button data-v="'+i+'">'+(i+1)+"</button>"}).join("");
+seg("nums",function(i){var x=V[i];$("vc").hidden=false;$("vc").innerHTML='<div class="big">'+x[0]+"</div><div>"+x[1]+", "+x[2]+"</div><dl><dt>What we do</dt><dd>"+x[4]+"</dd><dt>Head office</dt><dd>"+x[3]+"</dd><dt>Started</dt><dd>"+x[5]+"</dd><dt>Employees</dt><dd>around "+x[6]+'</dd></dl><p class="ex" style="margin-top:14px">This person and company are not real.</p>';$("vc").scrollIntoView({block:"nearest"})});
+fill();notes();go(1);
+})();
+</script></body></html>
