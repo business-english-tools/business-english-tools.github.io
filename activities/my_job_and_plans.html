@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lesson 3: My Job and My Plans</title>
+<style>
+:root{--ink:#14262b;--deep:#0f4c5c;--line:#c9d4d6;--soft:#eef3f3;--mark:#b3401a}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;font:1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--deep);color:#fff;padding:.7rem 1rem;position:sticky;top:0;z-index:2}
+header div{max-width:34rem;margin:0 auto;display:flex;gap:.8rem;align-items:center;min-height:44px}
+header b{font-size:1.15rem;flex:1}
+header button{background:#fff;color:var(--deep);border:0;padding:.3rem .9rem;font-weight:600}
+main{max-width:34rem;margin:0 auto;padding:1rem 1rem 4rem}
+h1{font-size:1.55rem;line-height:1.2;margin:.2rem 0 .3rem}
+h2{font-size:1.15rem;margin:1.6rem 0 .5rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p{margin:.25rem 0 .7rem}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:48px;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #e39b2d;outline-offset:2px}
+em{font-style:normal;font-weight:800;color:var(--mark);text-decoration:underline;text-underline-offset:4px}
+.menu button{display:flex;gap:.9rem;align-items:center;width:100%;text-align:left;background:var(--soft);border:1px solid var(--line);padding:.7rem 1rem;margin-bottom:.6rem;font-weight:600;font-size:1.05rem}
+.menu i{font-style:normal;background:var(--deep);color:#fff;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;flex:none}
+.qr{display:none}
+.main{background:var(--deep);color:#fff;border:0;padding:.6rem 1rem;font-weight:600;width:100%;margin-top:.7rem}
+.alt{background:var(--soft);border:1px solid var(--line);padding:.6rem .8rem;font-weight:600}
+.main:disabled{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips button{background:#fff;border:1px solid #81979c;padding:.35rem .8rem}
+.chips button.on,.seg button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.seg{display:flex;gap:.4rem;margin:.6rem 0 1rem}.seg button{flex:1;background:var(--soft);border:1px solid var(--line);font-weight:600;padding:.3rem}
+.card{background:var(--soft);border-radius:12px;padding:.9rem 1rem;margin:.6rem 0}
+.card p:last-child{margin-bottom:0}.big{font-size:1.15rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.word{border:1px solid var(--line);background:#fff;padding:.6rem;text-align:left;font-size:1.1rem}
+.word.on,.line button.on{background:#d9e9ec}
+.good{background:#dff0e2;border-color:#2b7a3d}.no{background:#fbe4dc;border-color:var(--mark)}
+#fb{min-height:3rem;font-weight:600;margin-top:.7rem}
+.line{border-bottom:1px solid var(--line);padding:.8rem 0}.line p{font-size:1.1rem;margin:0 0 .5rem}
+label{display:block;margin:.7rem 0 .2rem;font-weight:600}
+input[type=text]{font:inherit;width:100%;padding:.6rem .7rem;border:1px solid #81979c;border-radius:10px;min-height:48px}
+ol.in{padding-left:1.7rem;font-size:1.1rem;line-height:1.7;margin:0}ol.in .new{font-weight:700}
+.tick{display:flex;align-items:center;gap:.7rem;margin:0;padding:.45rem .2rem;border-bottom:1px solid var(--line);font-weight:400;font-size:1.05rem;min-height:44px}
+.tick input{width:1.4rem;height:1.4rem;accent-color:var(--deep)}
+.clock{font-size:3.6rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.warn{background:#fff3da;border:1px solid #d9a441;border-radius:10px;padding:.7rem;margin-bottom:.8rem}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}.nums button{background:var(--soft);border:1px solid var(--line);font-weight:700;font-size:1.1rem}
+.day{border:1px solid var(--line);border-radius:10px;margin-bottom:.5rem;overflow:hidden}
+.day b{display:block;background:var(--soft);padding:.25rem .8rem}
+.day div{display:flex;padding:.2rem .8rem}.day span{width:7rem;flex:none}
+.day strong{color:#1f6a35}
+.jt{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.3}.jt th,.jt td{border:1px solid #81979c;padding:.5rem;text-align:left}.jt th{background:var(--soft)}
+.jt th:first-child{width:42%}.jt tbody tr{cursor:pointer}.jt tr.on td{background:var(--deep);color:#fff;font-weight:600}.jt tr:focus-visible{outline:3px solid #e39b2d;outline-offset:-3px}
+audio{width:100%;margin-top:.7rem}
+[hidden]{display:none!important}
+@media(min-width:900px){html{font-size:24px}main,header div{max-width:46rem}
+ #home{display:grid;grid-template-columns:1fr 15rem;column-gap:2rem}#home .intro{grid-column:1/-1}
+ .qr{display:block;text-align:center}.qr svg{width:100%;height:auto;display:block}
+ .days{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.day{margin:0}}
+</style>
+</head>
+<body>
+<header><div><b id="title">Lesson 3</b><button id="menu" hidden>Menu</button></div></header>
+<main>
+<section id="home">
+<div class="intro"><h1>My Job and My Plans</h1><p>Your teacher tells you the number. Tap it.</p></div>
+<div class="menu" id="menuList"></div>
+<div class="qr"><svg viewBox="0 0 328 328" class="segno"><path transform="scale(8)" class="qrline" stroke="#000" d="M2 2.5h7m1 0h1m3 0h3m1 0h1m5 0h2m2 0h3m1 0h7m-37 1h1m5 0h1m1 0h2m3 0h1m2 0h3m3 0h2m1 0h2m3 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h4m3 0h1m3 0h6m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h4m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m4 0h1m1 0h1m2 0h1m2 0h1m2 0h4m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m4 0h5m1 0h6m3 0h1m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h3m1 0h1m2 0h1m4 0h1m1 0h2m3 0h1m-28 1h1m1 0h2m1 0h3m2 0h3m5 0h1m2 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h2m-37 1h1m2 0h2m4 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m4 0h3m-36 1h2m4 0h2m1 0h1m2 0h3m1 0h2m1 0h2m1 0h3m3 0h2m1 0h1m1 0h1m-33 1h2m6 0h1m2 0h2m2 0h1m3 0h1m1 0h1m2 0h3m2 0h2m1 0h2m-35 1h1m3 0h1m1 0h1m2 0h2m2 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m1 0h1m1 0h3m-36 1h2m5 0h1m1 0h1m1 0h2m1 0h5m1 0h1m2 0h1m1 0h3m1 0h4m1 0h2m-37 1h1m1 0h1m1 0h1m1 0h1m2 0h3m7 0h3m2 0h2m3 0h2m1 0h1m1 0h2m-34 1h2m3 0h2m1 0h1m1 0h1m3 0h1m2 0h3m1 0h2m1 0h4m1 0h2m3 0h1m-37 1h1m3 0h1m1 0h1m2 0h1m5 0h1m1 0h1m2 0h4m1 0h1m5 0h1m1 0h2m-35 1h2m1 0h1m1 0h1m5 0h1m1 0h2m3 0h2m1 0h5m1 0h1m2 0h1m2 0h4m-37 1h3m3 0h1m1 0h1m1 0h1m1 0h2m8 0h1m1 0h1m1 0h2m1 0h3m1 0h4m-36 1h2m5 0h11m1 0h1m1 0h3m2 0h1m3 0h3m1 0h1m-35 1h2m3 0h1m1 0h1m2 0h1m2 0h6m1 0h1m1 0h2m1 0h4m1 0h2m3 0h1m-34 1h1m4 0h2m1 0h1m5 0h4m2 0h1m1 0h1m2 0h2m3 0h1m1 0h1m-35 1h1m4 0h2m1 0h4m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m4 0h2m-30 1h1m2 0h1m3 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h5m-37 1h3m1 0h4m2 0h2m1 0h2m1 0h1m2 0h1m2 0h5m2 0h2m1 0h1m1 0h1m1 0h1m-36 1h1m2 0h1m3 0h1m1 0h1m3 0h1m2 0h1m2 0h3m1 0h5m1 0h3m1 0h3m-36 1h1m2 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m4 0h1m6 0h3m-36 1h1m1 0h3m2 0h2m3 0h1m2 0h1m2 0h1m1 0h3m1 0h1m3 0h2m2 0h1m2 0h2m-34 1h2m1 0h1m2 0h2m1 0h1m1 0h1m4 0h5m1 0h1m1 0h10m-29 1h1m1 0h2m3 0h1m6 0h4m2 0h1m3 0h1m1 0h1m1 0h1m-37 1h7m1 0h1m1 0h2m1 0h4m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h1m2 0h1m3 0h4m2 0h2m1 0h3m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h2m2 0h1m1 0h1m1 0h4m1 0h6m-34 1h1m1 0h3m1 0h1m1 0h5m2 0h3m1 0h2m2 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m3 0h4m2 0h3m1 0h1m-33 1h1m5 0h1m2 0h2m2 0h3m3 0h2m1 0h7m1 0h5m-35 1h7m1 0h4m1 0h1m3 0h1m1 0h2m1 0h5m2 0h2m1 0h5"/></svg><p>Open your camera. Scan the code.</p></div>
+</section>
+
+<section id="clear" hidden>
+<div class="warn" id="noVoice" hidden>This phone has no English voice. Listen to your teacher and repeat.</div>
+<div class="seg" data-seg><button data-p="c1" class="on">Words</button><button data-p="c2">1 or 2+</button><button data-p="c3">Sentences</button></div>
+<div id="c1"><h1>Listen and repeat</h1><p>Tap a word. Listen. Say the last sound.</p><div id="groups"></div></div>
+<div id="c2" hidden><h1>One, or two or more?</h1><p>Tap Listen. Then tap the word you hear.</p><p>Example: one <b>store</b>, two store<em>s</em>.</p>
+<button class="main" id="play">Listen</button><div class="g2" style="margin-top:.7rem"><button class="alt big" id="a0"></button><button class="alt big" id="a1"></button></div>
+<div id="fb" aria-live="polite"></div><button class="main" id="next" disabled>Next word</button><p id="count" style="margin-top:.6rem"></p></div>
+<div id="c3" hidden><h1>Say the sentences</h1><p>Listen. Then repeat. Say the red letters clearly.</p><div id="sent"></div></div>
+</section>
+
+<section id="job" hidden>
+<h1>My job</h1><p>Long job titles are difficult to hear. Use two short sentences.</p>
+<div class="card big">I’m <b>a Director</b> at Hoa Sen Home. I’m responsible for <b>sales</b>.</div>
+<h2>1. Find your job. Tap it.</h2><table class="jt"><thead><tr><th>On my business card</th><th>I’m …</th><th>I’m responsible for …</th></tr></thead><tbody id="jobs"></tbody></table>
+<label for="own">Different work? Write it here.</label><input type="text" id="own" autocomplete="off">
+<h2>2. Say your two sentences.</h2><div class="card big" id="jobOut"></div><button class="alt" id="jobHear">Listen</button>
+<h2>3. Work in pairs. Ask and answer. Then change roles.</h2>
+<div class="card big"><p><b>A:</b> What’s your job?</p><p><b>B:</b> I’m …</p><p><b>A:</b> What are you responsible for?</p><p><b>B:</b> I’m responsible for …</p></div>
+</section>
+
+<section id="plans" hidden>
+<h1>My plans</h1><p>Read about Ben. Ben is a visitor from Australia.</p>
+<div class="card">I’m Ben. I’m a Sales Director. This month, I’m going to <b>visit three stores</b>. After that, we’re going to <b>prepare a report</b>.</div>
+<p>Do not write client names or money.</p>
+<h2>1. This month, I’m going to …</h2><div class="chips" id="pl1"></div><label for="t1">Your plan</label><input type="text" id="t1" autocomplete="off">
+<h2>2. After that, we’re going to …</h2><div class="chips" id="pl2"></div><label for="t2">Your next plan</label><input type="text" id="t2" autocomplete="off">
+<h2>3. Say your sentences.</h2><div class="card big" id="planOut"></div><button class="alt" id="planHear">Listen</button>
+<h2>4. Work in pairs. Ask three questions.</h2>
+<div class="card"><p><b>When?</b> This week. / On Monday. / By Friday.</p><p><b>Who with?</b> With my team. / With a supplier.</p><p><b>Why?</b> Because we need …</p></div>
+<h2>5. Check one plan.</h2>
+<div class="card big"><p><b>A:</b> Let me confirm. Are you going to …?</p><p><b>B:</b> Yes, that’s right! / Actually, no. I’m going to …</p></div>
+</section>
+
+<section id="intro" hidden>
+<div class="seg" data-seg><button data-p="i1" class="on">Read</button><button data-p="i2">Key words</button><button data-p="i3">No notes</button><button data-p="i4">Listener</button></div>
+<div id="i1"><h1>My introduction</h1><p>Write your information. Then read the sentences to your partner.</p>
+<div class="g2"><div><label for="n1">Name</label><input type="text" id="n1" autocomplete="off"></div><div><label for="n2">Based in</label><input type="text" id="n2" autocomplete="off"></div><div><label for="n3">Start year</label><input type="text" id="n3" inputmode="numeric" autocomplete="off"></div><div><label for="n4">Employees</label><input type="text" id="n4" autocomplete="off"></div><div><label for="n5">Stores: more than</label><input type="text" id="n5" autocomplete="off"></div></div>
+<div class="card"><ol class="in" id="full"></ol></div><p>The dark sentences are new.</p></div>
+<div id="i2" hidden><h1>Use only the key words</h1><p>Look at these words. Say your introduction.</p><div class="card"><ol class="in big" id="keys"></ol></div></div>
+<div id="i3" hidden><h1>Speak with no notes</h1><p>Tap Start. Say your introduction. Tap Stop.</p><div class="clock" id="clock">0:00</div><button class="main" id="go">Start</button><p id="times" class="big" style="margin-top:.8rem"></p>
+<h2>Record your voice</h2><p>Your recording stays on your phone. It goes when you close this page.</p><button class="alt" id="rec">Record</button><p id="recMsg" aria-live="polite"></p><audio id="aud" controls hidden></audio></div>
+<div id="i4" hidden><h1>Listen to your partner</h1><p>Tick each thing you hear.</p><div id="ticks"></div><button class="alt" id="clr" style="margin-top:.8rem">Clear</button></div>
+</section>
+
+<section id="visit" hidden>
+<h1>Meet a visitor</h1>
+<div id="vPick"><p>Work in pairs. One student is the visitor. The other student is himself.</p><p><b>Visitor:</b> tap your number. Do not show your phone.</p><div class="nums" id="nums"></div>
+<h2>Start like this.</h2><div class="card big"><p><b>You:</b> Hello. Welcome to Hoa Sen Home. My name is …</p><p><b>Visitor:</b> Nice to meet you. I’m …</p></div></div>
+<div id="vCard" hidden></div>
+</section>
+
+<section id="plan" hidden>
+<h1>Plan the visit</h1>
+<div class="seg" data-seg><button data-p="p1" class="on">Learn</button><button data-p="p2">Round 1</button><button data-p="p3">Round 2</button></div>
+<div id="p1"><p>A foreign supplier is going to visit Hoa Sen Home next week. You are on a video call. Plan the visit together.</p>
+<h2>Read with your partner.</h2>
+<div class="card"><p><b>Host:</b> Hello, Sam. Nice to see you.</p><p><b>Supplier:</b> Nice to see you, too. What’s the plan for next week?</p><p><b>Host:</b> We’re going to visit a store. Are you free on Monday morning?</p><p><b>Supplier:</b> Sorry, no. I’m going to call my office. Are you free on Friday morning?</p><p><b>Host:</b> Yes, I am.</p><p><b>Supplier:</b> Let me confirm. Are we going to visit a store on Friday morning?</p><p><b>Host:</b> Yes, that’s right!</p></div>
+<h2>Do this.</h2><div class="card"><p>Tap Round 1.</p><p>Tap A or B.</p><p>Do not show your phone.</p><p>Find a time when you are both free.</p><p>Write your plan.</p></div>
+<h2>Tell the class.</h2><div class="card big">On <b>Friday morning</b>, we’re going to <b>visit a store</b>. After that, we’re going to …</div></div>
+<div id="p2" hidden></div><div id="p3" hidden></div>
+</section>
+</main>
+<script>
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+let S={};try{S=JSON.parse(localStorage.getItem('l3')||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('l3',JSON.stringify(S))}catch(e){}};
+/* menu */
+const M=[['clear','Say it clearly'],['job','My job'],['plans','My plans'],['intro','My introduction'],['visit','Meet a visitor'],['plan','Plan the visit']];
+function open_(id){hush();$$('main section').forEach(s=>s.hidden=s.id!==id);$('#menu').hidden=id==='home';const k=M.findIndex(m=>m[0]===id);$('#title').textContent=k<0?'Lesson 3':(k+1)+'. '+M[k][1];if(id==='visit')pickV();draw();scrollTo(0,0)}
+M.forEach(([id,n],i)=>{const b=el('button','','<i>'+(i+1)+'</i>'+n);b.onclick=()=>open_(id);$('#menuList').append(b)});
+$('#menu').onclick=()=>open_('home');
+$$('[data-seg]').forEach(s=>{const bs=[...s.children];bs.forEach(b=>b.onclick=()=>{hush();bs.forEach(x=>{x.classList.toggle('on',x===b);$('#'+x.dataset.p).hidden=x!==b})})});
+/* voice */
+const syn=window.speechSynthesis;let voice=null,lit=null;
+function hush(){if(syn)syn.cancel();if(lit)lit.classList.remove('on')}
+function pick(){if(!syn)return;const v=syn.getVoices().filter(x=>/^en/i.test(x.lang));voice=v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/en[-_]US/i.test(x.lang))||v[0]||null}
+pick();if(syn)syn.onvoiceschanged=()=>{pick();if(voice)$('#noVoice').hidden=true};
+setTimeout(()=>{pick();if(!voice)$('#noVoice').hidden=false},2500);
+function say(t,r,b){if(!syn)return;hush();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'en-GB';if(voice)u.voice=voice;u.rate=r||.85;if(b){lit=b;b.classList.add('on');u.onend=u.onerror=()=>b.classList.remove('on')}syn.speak(u)}
+const mark=t=>t.replace(/\[(.+?)\]/g,'<em>$1</em>'),plain=t=>t.replace(/[\[\]]/g,'');
+/* 1 */
+[['Say the t at the end',['contrac[t]','repor[t]','produc[t]','clien[t]']],['Say the s sound at the end',['invoi[ce]','offi[ce]','servi[ce]','pri[ce]']],['Say the l at the end',['proposa[l]','emai[l]','ti[le]','stee[l]']],['Say the s for two or more',['store[s]','supplier[s]','employee[s]','contract[s]']]].forEach(([h,w])=>{const g=el('div','g2');w.forEach(x=>{const b=el('button','word',mark(x));b.onclick=()=>say(plain(x),.75,b);g.append(b)});$('#groups').append(el('h3','',h),g)});
+const W=['store','supplier','contract','product','meeting','report','employee','customer'];let q=[],qi=0,right=0,ans=0,done=false;
+function start(){q=W.map(w=>[w,Math.random()<.5?0:1]).sort(()=>Math.random()-.5);qi=0;right=0;show()}
+function show(){done=false;ans=q[qi][1];$('#a0').textContent=q[qi][0];$('#a1').textContent=q[qi][0]+'s';$('#a0').className=$('#a1').className='alt big';$('#fb').textContent='';$('#next').disabled=true;$('#next').textContent=qi<q.length-1?'Next word':'Finish';$('#count').textContent='Word '+(qi+1)+' of '+q.length}
+$('#play').onclick=()=>{if(qi>=q.length)start();say(q[qi][0]+(ans?'s':''),.75)};
+[0,1].forEach(k=>$('#a'+k).onclick=()=>{if(done||qi>=q.length)return;done=true;const ok=k===ans;if(ok)right++;$('#a'+k).classList.add(ok?'good':'no');$('#fb').textContent=ok?'Yes, that’s right! Now say it.':'Not this time. Tap Listen again. Then say it.';$('#next').disabled=false});
+$('#next').onclick=()=>{if(qi>=q.length)return start();qi++;if(qi<q.length)return show();$('#fb').textContent=right+' of '+q.length+' correct.';$('#count').textContent='';$('#next').textContent='Start again'};start();
+['We have more than 400 store[s].','We sell building material[s] and furniture.','I’m responsible for sale[s].','This mon[th], I’m going to visi[t] two store[s].','After tha[t], we’re going to review the contrac[t].','Le[t] me confir[m]. Are you going to send the proposa[l]?'].forEach(x=>{const d=el('div','line','<p>'+mark(x)+'</p><div class="g2"><button class="alt">Slow</button><button class="alt">Normal</button></div>');const[a,b]=d.querySelectorAll('button');a.onclick=()=>say(plain(x),.6,a);b.onclick=()=>say(plain(x),.95,b);$('#sent').append(d)});
+/* 2, 3 */
+const gap='______',or=v=>(v||'').trim().replace(/[.\s]+$/,'')||gap;
+function chips(box,list,isOn,tap){list.forEach(x=>{const b=el('button','',x);b.onclick=()=>{tap(x);save();draw()};b._on=()=>b.classList.toggle('on',isOn(x));$(box).append(b)})}
+const JT=[["General Director / CEO", "the General Director", "the company"], ["Deputy General Director of Sales", "a Deputy General Director", "sales"], ["Deputy General Director of Procurement & Supply Chain", "a Deputy General Director", "procurement and supply chain"], ["Deputy General Director of Marketing", "a Deputy General Director", "marketing"], ["Deputy General Director of Capital Investment & Infrastructure", "a Deputy General Director", "capital investment and infrastructure"], ["Director of Administration Division", "a Director", "administration"], ["Director of Procurement Division", "a Director", "procurement"], ["Director of Supply Chain Division", "a Director", "the supply chain"], ["Director of Internal Control Division", "a Director", "internal control"], ["Director of Sales Division", "a Director", "sales"], ["Recruitment & Training Manager", "a Manager", "recruitment and training"]];
+JT.forEach((j,i)=>{const t=el('tr','',j.map(x=>'<td>'+esc(x)+'</td>').join(''));t.tabIndex=0;t.setAttribute('role','button');t.onclick=()=>{S.row=i;S.job=j[1];S.area=[j[2]];S.own='';$('#own').value='';save();draw()};t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click()}};$('#jobs').append(t)});
+const PL=['visit a store','visit a factory','meet a supplier','meet my team','review a contract','schedule a meeting','prepare a report','share a presentation','finalize an agenda','follow up on a proposal'];
+[['#pl1','t1'],['#pl2','t2']].forEach(([b,k])=>chips(b,PL,x=>S[k]===x,x=>{S[k]=x;$('#'+k).value=x}));
+['own','t1','t2','n1','n2','n3','n4','n5'].forEach(k=>{const i=$('#'+k);i.value=S[k]||'';i.oninput=()=>{S[k]=i.value;save();draw()}});
+const area=()=>or(S.own||(S.area||[]).join(' and '));
+const L=()=>[['Hello. My name is '+or(S.n1)+'.'],['I’m '+or(S.job)+' at Hoa Sen Home.'],['I’m responsible for '+area()+'.',1],['We sell building materials and furniture.'],['We’re based in '+or(S.n2)+'.'],['We started in '+or(S.n3)+'.'],['We have around '+or(S.n4)+' employees.'],['We have more than '+or(S.n5)+' stores.'],['This month, I’m going to '+or(S.t1)+'.',1],['After that, we’re going to '+or(S.t2)+'.',1],['Nice to meet you.']];
+function draw(){const l=L(),t=a=>a.map(i=>l[i][0]);$('#jobOut').innerHTML=t([1,2]).map(esc).join('<br>');$('#planOut').innerHTML=t([8,9]).map(esc).join('<br>');$('#full').innerHTML=l.map(x=>'<li'+(x[1]?' class="new"':'')+'>'+esc(x[0])+'</li>').join('');$$('.chips button').forEach(b=>b._on());[...$('#jobs').children].forEach((t,i)=>{t.classList.toggle('on',S.row===i);t.setAttribute('aria-pressed',S.row===i)})}
+const hear=a=>say(a.map(i=>L()[i][0]).filter(x=>!x.includes(gap)).join(' ')||'Choose your words first.',.85);
+$('#jobHear').onclick=()=>hear([1,2]);$('#planHear').onclick=()=>hear([8,9]);
+/* 4 */
+const K=['name','job','responsible for','sell','based in','started','employees','stores','this month','after that','nice to meet you'];
+$('#keys').innerHTML=K.map(k=>'<li>'+k+'</li>').join('');$('#ticks').innerHTML=K.map(k=>'<label class="tick"><input type="checkbox">'+k+'</label>').join('');$('#clr').onclick=()=>$$('#ticks input').forEach(i=>i.checked=false);
+let t0=0,tm=null,T=[];const f=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),sec=()=>Math.floor((Date.now()-t0)/1000);
+$('#go').onclick=()=>{if(tm){clearInterval(tm);tm=null;T.push(sec());$('#go').textContent='Start again';$('#times').innerHTML=T.map((s,i)=>'Time '+(i+1)+': '+s+' seconds').join('<br>')}else{t0=Date.now();$('#clock').textContent='0:00';tm=setInterval(()=>$('#clock').textContent=f(sec()),250);$('#go').textContent='Stop'}};
+let mr=null,url=null;
+$('#rec').onclick=async()=>{const b=$('#rec'),m=$('#recMsg');if(mr&&mr.state==='recording'){mr.stop();return}hush();try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[];mr=new MediaRecorder(st);mr.ondataavailable=e=>parts.push(e.data);mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(parts,{type:mr.mimeType}));$('#aud').src=url;$('#aud').hidden=false;b.textContent='Record again';m.textContent='Listen. Can you hear every last sound?'};mr.start();b.textContent='Stop';m.textContent='Recording. Speak now.'}catch(e){m.textContent='The microphone is not on. Say it to your partner.'}};
+/* 5 */
+const V=[{"n": "Ms Han", "c": "Korea", "j": "A Sales Manager at a tile company", "p": "visit two stores in Vietnam", "w": "On Tuesday.", "h": "With my team.", "q": ["What are you responsible for?", "What are you going to do this month?", "Who with?"]}, {"n": "Mr Cooper", "c": "Australia", "j": "A Director at a furniture company", "p": "visit a factory", "w": "Next week.", "h": "With my manager.", "q": ["What does your company do?", "What are you going to do this month?", "When?"]}, {"n": "Mrs Clark", "c": "the UK", "j": "A Marketing Manager at a paint company", "p": "share a presentation", "w": "On Thursday.", "h": "With a new customer.", "q": ["What’s your job?", "How many stores do you have?", "What are you going to do this month?"]}, {"n": "Mr Reed", "c": "the US", "j": "A Sales Director at a tool company", "p": "review a contract", "w": "By Friday.", "h": "With my team.", "q": ["What are you responsible for?", "Where is your head office?", "What are you going to do after that?"]}, {"n": "Ms Lin", "c": "China", "j": "An Export Manager at a bathroom company", "p": "meet three customers", "w": "This week.", "h": "With my manager.", "q": ["When did your company start?", "What are you going to do this month?", "Why?"]}, {"n": "Mr Aziz", "c": "Malaysia", "j": "A Director at a door company", "p": "schedule a meeting", "w": "On Monday.", "h": "With a supplier.", "q": ["What are you responsible for?", "What are you going to do this month?", "Who with?"]}, {"n": "Ms Koh", "c": "Singapore", "j": "A Store Manager at a kitchen company", "p": "prepare a report", "w": "By Wednesday.", "h": "With my team.", "q": ["What does your company do?", "What are you going to do this month?", "When?"]}, {"n": "Mr Yoon", "c": "Korea", "j": "A Factory Manager at a steel company", "p": "follow up on a proposal", "w": "Tomorrow.", "h": "With a customer.", "q": ["What’s your job?", "How many stores do you have?", "What are you going to do this month?"]}, {"n": "Ms Evans", "c": "Australia", "j": "A Sales Manager at a garden company", "p": "finalize an agenda", "w": "Today.", "h": "With my manager.", "q": ["What are you responsible for?", "Where is your head office?", "What are you going to do after that?"]}, {"n": "Mr Chen", "c": "China", "j": "A Deputy Director at a lighting company", "p": "visit a trade fair", "w": "Next month.", "h": "With two colleagues.", "q": ["When did your company start?", "What are you going to do this month?", "Why?"]}];
+function pickV(){$('#vPick').hidden=false;$('#vCard').hidden=true}
+V.forEach((v,i)=>{const b=el('button','',i+1);b.onclick=()=>{$('#vPick').hidden=true;const c=$('#vCard');c.hidden=false;c.innerHTML='<div class="card big"><p><b>You are '+v.n+' from '+v.c+'.</b></p><p>'+v.j+'</p></div><h2>Your plan</h2><div class="card"><p>I’m going to <b>'+v.p+'</b>.</p><p><b>When?</b> '+v.w+'</p><p><b>Who with?</b> '+v.h+'</p></div><h2>Ask your partner</h2><div class="card big">'+v.q.map(x=>'<p>'+x+'</p>').join('')+'</div><h2>Check one plan</h2><div class="card big">Let me confirm. Are you going to …?</div>';const k=el('button','main','Choose a new visitor');k.onclick=()=>{pickV();scrollTo(0,0)};c.append(k);scrollTo(0,0)};$('#nums').append(b)});
+/* 6 */
+const R=[{"a": ["Have a meeting at the head office", "Visit a store", "Have dinner"], "s": [{"t": "You are the <b>host</b>. Use your real name and your real job. You start.", "d": [["prepare a report", "meet a customer", "", "", "finalize an agenda"], ["", "", "team meeting", "review a contract", ""], ["family dinner", "", "", "team dinner", "family dinner"]]}, {"t": "You are the <b>supplier</b>. Your name is Sam Cooper. You work at a furniture company in Australia. Your partner starts.", "d": [["fly to Vietnam", "", "meet a customer", "", ""], ["visit a factory", "", "", "", "fly home"], ["", "call my office", "", "call my office", ""]]}]}, {"a": ["Have a meeting at the head office", "Visit a warehouse", "Have dinner"], "s": [{"t": "You are the <b>supplier</b>. Your name is Alex Yoon. You work at a tile company in Korea. Your partner starts.", "d": [["fly to Vietnam", "", "", "", ""], ["", "visit a factory", "", "meet a customer", "fly home"], ["call my office", "call my office", "", "", ""]]}, {"t": "You are the <b>host</b>. Use your real name and your real job. You start.", "d": [["", "meet a customer", "", "review a contract", ""], ["team meeting", "", "team meeting", "", "prepare a report"], ["", "family dinner", "team dinner", "", "family dinner"]]}]}],DN=['Monday','Tuesday','Wednesday','Thursday','Friday'],TN=['Morning','Afternoon','Evening'];
+R.forEach((r,ri)=>{const box=$('#p'+(ri+2));box.innerHTML='<p>Tap your letter. Do not show your phone.</p><div class="seg"><button>Student A</button><button>Student B</button></div><div class="o"></div>';const bs=box.querySelectorAll('button'),o=box.querySelector('.o');
+bs.forEach((b,k)=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));const s=r.s[k];o.innerHTML='<div class="card"><p>'+s.t+'</p></div><h2>Your diary for next week</h2><p>This diary is for practice. It is not real.</p><div class="days">'+DN.map((d,c)=>'<div class="day"><b>'+d+'</b>'+TN.map((t,w)=>'<div><span>'+t+'</span>'+(s.d[w][c]||'<strong>FREE</strong>')+'</div>').join('')+'</div>').join('')+'</div><h2>Use these sentences</h2><div class="card"><p>Are you free on Tuesday morning?</p><p>Yes, I am. / Sorry, no. I’m going to …</p><p>Let me confirm. Are we going to …?</p><p>Sorry? Could you say that again, please?</p></div><h2>Write your plan</h2>'+r.a.map((a,n)=>'<label for="w'+ri+k+n+'">'+a+'</label><input type="text" id="w'+ri+k+n+'" autocomplete="off" placeholder="Day and time">').join('')})});
+draw();
+</script>
+</body>
+</html>
